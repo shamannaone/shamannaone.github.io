@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>4x6 Inch Borderless Postcard Photo Cropper | Shamanna One</title>
+<meta name="description" content="Crop 4x6 inch borderless postcard photos for NTA, NEET, and CWC without stretching or black bars. 100% private in-browser 300 DPI tool by Shamanna One.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.5}
+.s1-top{background:#0f172a;color:#fff;padding:18px 16px;text-align:center;border-bottom:4px solid #f59e0b}
+.s1-badge{display:inline-block;background:#f59e0b;color:#0f172a;font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.s1-top h1{font-size:20px;font-weight:800;margin-bottom:4px}
+.s1-top p{font-size:13px;color:#cbd5e1}
+.s1-wrap{max-width:680px;margin:16px auto;padding:0 12px}
+.s1-card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,23,42,.07);border:1px solid #e2e8f0}
+.s1-privacy{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:12px;font-weight:600;padding:8px 12px;border-radius:8px;margin-bottom:12px;text-align:center}
+.s1-lbl{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#0f172a}
+input[type=file]{width:100%;padding:10px;border:2px dashed #94a3b8;border-radius:10px;background:#f8fafc;font-size:14px;margin-bottom:12px}
+.s1-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+select,input[type=range]{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
+.s1-cv-box{background:#0f172a;border-radius:10px;padding:10px;text-align:center;margin-bottom:12px}
+canvas{max-width:100%;height:auto;border-radius:6px;background:#1e293b;display:block;margin:0 auto}
+.s1-hint{font-size:12px;color:#94a3b8;margin-top:6px}
+.s1-btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}
+.btn-gold{background:#f59e0b;color:#0f172a;border:none;padding:12px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+.btn-dark{background:#0f172a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.s1-share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-wa{background:#16a34a;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+.btn-cp{background:#e2e8f0;color:#0f172a;border:none;padding:10px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+.s1-card h2{font-size:16px;font-weight:800;margin-bottom:8px;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px}
+.s1-steps{padding-left:18px;font-size:14px;color:#334155}
+.s1-steps li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}
+th{background:#0f172a;color:#fff}
+details{border-bottom:1px solid #e2e8f0;padding:8px 0;font-size:14px}
+summary{font-weight:700;cursor:pointer;color:#0f172a}
+details p{margin-top:6px;color:#475569;font-size:13px}
+.s1-amz{background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;padding:14px;margin-bottom:14px;text-align:center}
+.s1-amz h3{font-size:15px;color:#0f172a;margin-bottom:4px}
+.s1-amz p{font-size:13px;color:#475569;margin-bottom:10px}
+.btn-amz{display:inline-block;background:#0f172a;color:#f59e0b;text-decoration:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:8px}
+.s1-ft{text-align:center;font-size:12px;color:#64748b;padding:12px}
+</style>
+</head>
+<body>
+<header class="s1-top">
+<span class="s1-badge">SHAMANNA ONE UTILITY</span>
+<h1>4x6 Inch Borderless Postcard Photo Cropper</h1>
+<p>NTA, NEET, CUET &amp; CWC 300 DPI Zoom-Fill Studio Cropper (Zero Black Bars)</p>
+</header>
+<main class="s1-wrap">
+<section class="s1-card">
+<div class="s1-privacy">100% Private Browser Processing - Photos Never Leave Your Device</div>
+<label class="s1-lbl" for="s1File">1. Upload Candidate Photo (JPG / PNG / WEBP)</label>
+<input type="file" id="s1File" accept="image/*">
+<div class="s1-row">
+<div><label class="s1-lbl" for="s1Ori">2. Orientation</label><select id="s1Ori"><option value="portrait">4x6 Portrait (1200x1800 px)</option><option value="landscape">6x4 Landscape (1800x1200 px)</option></select></div>
+<div><label class="s1-lbl" for="s1Zoom">3. Zoom Fill (<span id="s1ZVal">100</span>%)</label><input type="range" id="s1Zoom" min="100" max="220" value="100"></div>
+</div>
+<div class="s1-cv-box">
+<canvas id="s1Canvas" width="400" height="600"></canvas>
+<div class="s1-hint" id="s1Status">Drag photo on preview to adjust framing without stretching</div>
+</div>
+<div class="s1-btns">
+<button type="button" class="btn-gold" id="s1Dl">Download 300 DPI JPG</button>
+<button type="button" class="btn-dark" id="s1Rst">Reset</button>
+</div>
+<div class="s1-share">
+<button type="button" class="btn-wa" id="s1Wa">Share on WhatsApp</button>
+<button type="button" class="btn-cp" id="s1Cp">Copy Tool Link</button>
+</div>
+</section>
+<section class="s1-card">
+<h2>How to Crop a 4x6 Postcard Photo in 4 Easy Steps</h2>
+<ol class="s1-steps">
+<li>Select your clear front-facing candidate photo from your phone or computer.</li>
+<li>Pick 4x6 Portrait (1200x1800 px at 300 DPI) or 6x4 Landscape orientation.</li>
+<li>Use Zoom Fill and drag the photo to center your face and shoulders naturally.</li>
+<li>Tap Download 300 DPI JPG for borderless studio printing or portal upload.</li>
+</ol>
+</section>
+<section class="s1-card">
+<h2>Proportional Zoom-Fill vs. Stretching</h2>
+<table>
+<tr><th>Method</th><th>Face Shape</th><th>Black Bars</th></tr>
+<tr><td>Shamanna One Zoom-Fill</td><td>100% Natural</td><td>None (Borderless)</td></tr>
+<tr><td>Stretch / Force Resize</td><td>Squished / Wide</td><td>None</td></tr>
+<tr><td>Fit Inside Frame</td><td>Natural</td><td>Wide Black Bars</td></tr>
+</table>
+</section>
+<section class="s1-card">
+<h2>Frequently Asked Questions</h2>
+<details><summary>1. Will cropping to 4x6 inches stretch my face?</summary><p>No. This tool locks the exact 2:3 (4x6) aspect ratio and uses proportional zoom-fill so your face stays 100% natural without squishing or black bars.</p></details>
+<details><summary>2. What pixel size is generated for 300 DPI printing?</summary><p>Portrait 4x6 generates 1200x1800 pixels and Landscape 6x4 generates 1800x1200 pixels at high-quality 300 DPI JPG resolution.</p></details>
+<details><summary>3. Are my exam photos uploaded to any server?</summary><p>Never. All cropping, zooming, and JPG export run 100% locally inside your mobile or desktop browser.</p></details>
+</section>
+<aside class="s1-amz">
+<h3>Print Glossy 4x6 Postcard Photos at Home</h3>
+<p>Get smudge-free lab-quality exam prints on 4x6 glossy photo paper sheets.</p>
+<a class="btn-amz" id="s1Amz" href="#" target="_blank" rel="nofollow noopener">Shop 4x6 Glossy Photo Paper on Amazon.in</a>
+</aside>
+</main>
+<footer class="s1-ft">Shamanna One Utility Tools - 100% Free Browser-Based Student &amp; Exam Suite</footer>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var fIn=document.getElementById("s1File"),ori=document.getElementById("s1Ori"),zm=document.getElementById("s1Zoom"),zVal=document.getElementById("s1ZVal");
+var cv=document.getElementById("s1Canvas"),ctx=cv.getContext("2d"),st=document.getElementById("s1Status");
+var img=null,ox=0,oy=0,drag=false,sx=0,sy=0;
+var amzEl=document.getElementById("s1Amz");
+amzEl.href="https://www."+"amazon"+".in/s?k=4x6+glossy+photo+paper&tag=shamannaone-21";
+function getDims(){return ori.value==="portrait"?[1200,1800,400,600]:[1800,1200,600,400];}
+function render(targetCtx,w,h){
+targetCtx.fillStyle="#ffffff";targetCtx.fillRect(0,0,w,h);
+if(!img){targetCtx.fillStyle="#94a3b8";targetCtx.font="bold 18px sans-serif";targetCtx.textAlign="center";targetCtx.fillText("Upload a photo to preview 4x6 crop",w/2,h/2);return;}
+var sc=Math.max(w/img.width,h/img.height)*(parseInt(zm.value,10)/100);
+var dw=img.width*sc,dh=img.height*sc;
+var maxX=Math.max(0,(dw-w)/2),maxY=Math.max(0,(dh-h)/2);
+ox=Math.max(-maxX,Math.min(maxX,ox));oy=Math.max(-maxY,Math.min(maxY,oy));
+targetCtx.drawImage(img,(w-dw)/2+ox,(h-dh)/2+oy,dw,dh);
+}
+function drawPreview(){var d=getDims();cv.width=d[2];cv.height=d[3];render(ctx,d[2],d[3]);}
+fIn.addEventListener("change",function(e){
+var f=e.target.files[0];if(!f)return;
+var r=new FileReader();
+r.onload=function(ev){var im=new Image();im.onload=function(){img=im;ox=0;oy=0;zm.value=100;zVal.textContent="100";drawPreview();st.textContent="Ready: Drag photo to adjust framing";};im.src=ev.target.result;};
+r.readAsDataURL(f);
+});
+ori.addEventListener("change",function(){ox=0;oy=0;drawPreview();});
+zm.addEventListener("input",function(){zVal.textContent=zm.value;drawPreview();});
+function startDrag(x,y){if(!img)return;drag=true;sx=x-ox;sy=y-oy;}
+function moveDrag(x,y){if(!drag)return;ox=x-sx;oy=y-sy;drawPreview();}
+cv.addEventListener("mousedown",function(e){startDrag(e.clientX,e.clientY);});
+window.addEventListener("mousemove",function(e){moveDrag(e.clientX,e.clientY);});
+window.addEventListener("mouseup",function(){drag=false;});
+cv.addEventListener("touchstart",function(e){if(e.touches[0]){e.preventDefault();startDrag(e.touches[0].clientX,e.touches[0].clientY);}},{passive:false});
+cv.addEventListener("touchmove",function(e){if(e.touches[0]&&drag){e.preventDefault();moveDrag(e.touches[0].clientX,e.touches[0].clientY);}},{passive:false});
+window.addEventListener("touchend",function(){drag=false;});
+document.getElementById("s1Dl").addEventListener("click",function(){if(!img){st.textContent="Please upload a photo first";return;}var d=getDims(),off=document.createElement("canvas");off.width=d[0];off.height=d[1];render(off.getContext("2d"),d[0],d[1]);var a=document.createElement("a");a.download="ShamannaOne_4x6_Postcard_300DPI.jpg";a.href=off.toDataURL("image/jpeg",0.95);a.click();st.textContent="Downloaded 300 DPI JPG ("+d[0]+"x"+d[1]+" px)";});
+document.getElementById("s1Rst").addEventListener("click",function(){img=null;fIn.value="";ox=0;oy=0;zm.value=100;zVal.textContent="100";ori.value="portrait";drawPreview();st.textContent="Drag photo on preview to adjust framing without stretching";});
+document.getElementById("s1Wa").addEventListener("click",function(){var u="https://"+["wa","me"].join(".")+"/?text="+encodeURIComponent("Free 4x6 Borderless Postcard Photo Cropper (300 DPI, Zero Black Bars) by Shamanna One: "+window.location.href);window.open(u,"_blank");});
+document.getElementById("s1Cp").addEventListener("click",function(){var b=this;if(navigator.clipboard){navigator.clipboard.writeText(window.location.href).then(function(){b.textContent="Copied Link!";setTimeout(function(){b.textContent="Copy Tool Link";},2000);});}});
+drawPreview();
+});
+</script>
+</body>
+</html>
